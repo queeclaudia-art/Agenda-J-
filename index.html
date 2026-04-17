@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClickManicure</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }header {
+  background: #ff4d6d;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 22px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e63950;
+}
+
+.agendamentos {
+  margin-top: 20px;
+}
+
+.item {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+  </style>
+</head>
+<body><header>💅 ClickManicure</header><div class="container">
+  <h3>Agendar Horário</h3>  <input type="text" id="nome" placeholder="Nome do cliente">
+  <input type="date" id="data">
+  <input type="time" id="hora">  <select id="servico">
+    <option value="">Selecione o serviço</option>
+    <option>Manicure</option>
+    <option>Pedicure</option>
+    <option>Alongamento</option>
+  </select><button onclick="agendar()">Agendar</button>
+
+  <div class="agendamentos" id="lista"></div>
+</div><script>
+  let agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+
+  function salvar() {
+    localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+  }
+
+  function agendar() {
+    const nome = document.getElementById('nome').value;
+    const data = document.getElementById('data').value;
+    const hora = document.getElementById('hora').value;
+    const servico = document.getElementById('servico').value;
+
+    if (!nome || !data || !hora || !servico) {
+      alert('Preencha todos os campos!');
+      return;
+    }
+
+    agendamentos.push({ nome, data, hora, servico });
+    salvar();
+    render();
+  }
+
+  function remover(index) {
+    agendamentos.splice(index, 1);
+    salvar();
+    render();
+  }
+
+  function render() {
+    const lista = document.getElementById('lista');
+    lista.innerHTML = '';
+
+    agendamentos.forEach((ag, index) => {
+      lista.innerHTML += `
+        <div class="item">
+          <strong>${ag.nome}</strong><br>
+          ${ag.servico}<br>
+          📅 ${ag.data} ⏰ ${ag.hora}
+          <br><br>
+          <button onclick="remover(${index})">Cancelar</button>
+        </div>
+      `;
+    });
+  }
+
+  render();
+</script></body>
+</html>
